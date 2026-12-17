@@ -1,56 +1,55 @@
-# Target microcontroller and clock frequency
-MCU = atmega32
-F_CPU = 16000000UL
+# make SRC="Examples/LCD/lcd_example1.c OUT=a1"
+# make clean SRC=lcd_example1.c
 
-# Programmer configuration
-PROGRAMMER = usbasp
-PORT = usb
 
-# Compiler and tools
-CC = avr-gcc
-OBJCOPY = avr-objcopy
-AVRDUDE = avrdude
+# Change these to match your board
+MCU        ?= atmega32
+F_CPU      ?= 8000000UL
 
-# Directories containing source code and headers
-# Add any other folders you create (e.g., APP, LIB) to this list separated by spaces
-SRC_DIRS = . MCAL HAL
+# SRC: path to the program that has main()
+# OUT: output name (defaults to the source file name)
+SRC        ?=
+OUT        ?= $(shell basename "$(SRC)" .c)
 
-# Find all .c files in the specified directories
-SRCS = $(foreach dir, $(SRC_DIRS), $(wildcard $(dir)/*.c))
+# Output mirrors the source folder, so same-named programs don't collide
+BUILD := build
+DIR    = $(BUILD)/$(shell dirname "$(SRC)")
+ELF    = $(DIR)/$(OUT).elf
+HEX    = $(DIR)/$(OUT).hex
 
-# Generate the corresponding .o object file paths
-OBJS = $(SRCS:.c=.o)
+CFLAGS  := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -std=gnu99 -Wall -Wextra \
+           -ffunction-sections -fdata-sections -ImyUtils
+LDFLAGS := -Wl,--gc-sections
 
-# Automatically generate the -I include flags for every directory
-INC_FLAGS = $(foreach dir, $(SRC_DIRS), -I$(dir))
+.PHONY: all new clean
 
-# Compiler flags
-CFLAGS = -Os -Wall -mmcu=$(MCU) -DF_CPU=$(F_CPU) $(INC_FLAGS)
+# Always rebuilds. find handles folder names that contain spaces.
+all:
+	@mkdir -p "$(DIR)"
+	@test -f "$(SRC)" || { echo 'Usage: make SRC="path/to/file.c" [OUT=name]'; exit 1; }
+	find "$(SRC)" myUtils -name "*.c" -exec avr-gcc $(CFLAGS) $(LDFLAGS) -o "$(ELF)" {} +
+	avr-objcopy -O ihex -R .eeprom "$(ELF)" "$(HEX)"
+	avr-size "$(ELF)"
 
-# Project name
-TARGET = main
+# Creates SRC with a starter main, but never overwrites an existing file
+new:
+	@test -n "$(SRC)" || { echo 'Usage: make new SRC=name.c'; exit 1; }
+	@test ! -e "$(SRC)" || { echo "$(SRC) already exists"; exit 1; }
+	@printf '%s\n' \
+	  '#include "HAL/LCD/LCD_interface.h"' \
+	  '' \
+	  'int main(void)' \
+	  '{' \
+	  '    LCD_vInit();' \
+	  '    LCD_vSend_String((uint8_t *)"Hello");' \
+	  '' \
+	  '    while (1)' \
+	  '    {' \
+	  '    }' \
+	  '}' > "$(SRC)"
+	@echo "Created $(SRC)"
 
-# Default build target
-all: $(TARGET).hex
-
-# Compile C files to object files
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
-
-# Link object files into an ELF file
-$(TARGET).elf: $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $@
-
-# Generate the HEX file from the ELF file
-$(TARGET).hex: $(TARGET).elf
-	$(OBJCOPY) -O ihex -R .eeprom $< $@
-
-# Flash the HEX file to the microcontroller
-flash: $(TARGET).hex
-	$(AVRDUDE) -c $(PROGRAMMER) -p $(MCU) -P $(PORT) -U flash:w:$<:i
-
-# Remove all compiled build files, including those inside subfolders
+# Removes only the files of the program you name
 clean:
-	rm -f $(OBJS) $(TARGET).elf $(TARGET).hex
-
-.PHONY: all flash clean
+	@test -n "$(SRC)" || { echo 'Usage: make clean SRC="path/to/file.c" [OUT=name]'; exit 1; }
+	rm -f "$(ELF)" "$(HEX)"
