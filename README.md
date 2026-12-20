@@ -64,7 +64,7 @@ This section covers foundational C programming concepts tailored for embedded sy
 #### Microchip's Processors (PIC)
 - [Overview: PIC18F452 Hardware](Interfacing/Microchip%27s%20Processors/1.%20PIC18F452%20Hardware.md)
 
-### 5. ARM Interfacing
+### 5. ARM Processors
 
 - [Part 1: Boring Architectural Concepts](ARM%20Interfacing/1.%20Boring%20Architectural%20Concepts.md)
 - [Part 2: Reverse Engineering those Boring Architectural Concepts](ARM%20Interfacing/2.%20Reverse%20Engineering%20those%20Boring%20Architectural%20Concepts.md)
