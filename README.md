@@ -28,7 +28,7 @@ This section covers foundational C programming concepts tailored for embedded sy
 - [Part 15: SOAC, MISRA C and Advanced Functions Topics](C-Embedded_C/15.%20SOAC,%20MISRA%20C%20and%20Advanced%20Functions%20Topics.md)
 - [Bonus: Modern C++](C-Embedded_C/Modern_Cpp.md)
 
-### 2. Data Structures and Algorithms (DSA)
+### 2. Linear Data Structures and Sorting Algorithms (DSA)
 *Core data structures suited for constrained environments.*
 
 - [DS Part 1: Data Structures Introduction](DSA/1.%20Intro.md)
