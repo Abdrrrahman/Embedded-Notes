@@ -49,15 +49,15 @@ This section covers foundational C programming concepts tailored for embedded sy
 
 #### Atmel's Processors (AVR)
 - [Part 1: Intro, DIO Driver](Interfacing/Atmel%27s%20Processors/1.%20Intro,%20DIO%20Driver.md)
-- [Part 3: Led, Batteries, GPRs, SREG, delay](Interfacing/Atmel%27s%20Processors/3.%20Led,%20Batteries,%20GPRs,%20SREG,%20delay.md)
-- [Part 4: Autosar, Led driver, buzzer driver, Button driver, Input Pull Up](Interfacing/Atmel%27s%20Processors/4.%20Autosar,%20Led%20driver,%20buzzer%20driver,%20Button%20driver,%20Input%20Pull%20Up.md)
-- [Part 5: Fuses, Clock and Toolchain](Interfacing/Atmel%27s%20Processors/5.%20Fuses,%20Clock%20and%20Toolchain.md)
-- [Part 6: Seven Segment & BCD Drivers](Interfacing/Atmel%27s%20Processors/6.%20Seven%20Segment%20%26%20BCD%20Drivers.md)
-- [Part 7: Startup Code & Relays](Interfacing/Atmel%27s%20Processors/7.%20Startup%20Code%20%26%20Relays.md)
-- [Part 8: EEPROM](Interfacing/Atmel%27s%20Processors/8.%20EEPROM.md)
-- [Part 9: Interrupts](Interfacing/Atmel%27s%20Processors/9.%20Interrupts.md)
-- [Part 10: LCD](Interfacing/Atmel%27s%20Processors/10.%20LCD.md)
-- [Part 11: Keypad](Interfacing/Atmel%27s%20Processors/11.%20Keypad.md)
+- [Part 2: Led, Batteries, GPRs, SREG, delay](Interfacing/Atmel%27s%20Processors/2.%20Led,%20Batteries,%20GPRs,%20SREG,%20delay.md)
+- [Part 3: Autosar, Led driver, buzzer driver, Button driver, Input Pull Up](Interfacing/Atmel%27s%20Processors/3.%20Autosar,%20Led%20driver,%20buzzer%20driver,%20Button%20driver,%20Input%20Pull%20Up.md)
+- [Part 4: Fuses, Clock and Toolchain](Interfacing/Atmel%27s%20Processors/4.%20Fuses,%20Clock%20and%20Toolchain.md)
+- [Part 5: Seven Segment & BCD Drivers](Interfacing/Atmel%27s%20Processors/5.%20Seven%20Segment%20%26%20BCD%20Drivers.md)
+- [Part 6: Startup Code & Relays](Interfacing/Atmel%27s%20Processors/6.%20Startup%20Code%20%26%20Relays.md)
+- [Part 7: EEPROM](Interfacing/Atmel%27s%20Processors/7.%20EEPROM.md)
+- [Part 8: Interrupts](Interfacing/Atmel%27s%20Processors/8.%20Interrupts.md)
+- [Part 9: LCD](Interfacing/Atmel%27s%20Processors/9.%20LCD.md)
+- [Part 10: Keypad](Interfacing/Atmel%27s%20Processors/10.%20Keypad.md)
 
 *Timers and communication protocols (UART, SPI, I2C) to be Added.*
 
